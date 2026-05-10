@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>✨ Phlebotomy Lab Report | Venipuncture✨</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+            min-height: 100vh;
+            font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, 'Inter', sans-serif;
+            padding: 2rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Background pattern subtle */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 10% 20%, rgba(255,255,240,0.1) 2%, transparent 2.5%);
+            background-size: 28px 28px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Main container - efek slide dari kiri ke tengah dengan easing premium */
+        .report-container {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* KARTU UTAMA dengan animasi slide masuk */
+        .magic-card {
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(0px);
+            border-radius: 2.5rem;
+            box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            animation: slideInLeftSmooth 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            transform: translateX(-70px);
+            opacity: 0;
+        }
+
+        @keyframes slideInLeftSmooth {
+            0% {
+                transform: translateX(-90px);
+                opacity: 0;
+                filter: blur(2px);
+            }
+            40% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+                filter: blur(0);
+            }
+        }
+
+        /* Header dengan gradasi menarik */
+        .hero-header {
+            background: linear-gradient(105deg, #0b2b3b 0%, #123e54 100%);
+            padding: 1.6rem 2rem 1.8rem 2rem;
+            color: white;
+            border-bottom: 3px solid #f9b43a;
+            position: relative;
+        }
+
+        .hero-header:after {
+            content: "🩸";
+            font-size: 80px;
+            opacity: 0.08;
+            position: absolute;
+            bottom: -20px;
+            right: 15px;
+            pointer-events: none;
+        }
+
+        .title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .title-icon {
+            font-size: 2.2rem;
+            background: rgba(249, 180, 58, 0.2);
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .title-icon i {
+            font-size: 2rem;
+            color: #f9b43a;
+        }
+
+        .title-icon span {
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        .date-chip {
+            background: rgba(255,255,240,0.15);
+            backdrop-filter: blur(4px);
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Staggered animation untuk setiap section */
+        .stagger-item {
+            opacity: 0;
+            transform: translateX(-40px);
+            animation: slideItem 0.55s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+        }
+
+        @keyframes slideItem {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* delay berurutan */
+        .item-1 { animation-delay: 0.05s; }
+        .item-2 { animation-delay: 0.15s; }
+        .item-3 { animation-delay: 0.25s; }
+        .item-4 { animation-delay: 0.35s; }
+        .item-5 { animation-delay: 0.45s; }
+        .item-6 { animation-delay: 0.55s; }
+
+        /* layout */
+        .dashboard-grid {
+            padding: 2rem 2rem 1.8rem 2rem;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .glass-card {
+            background: #ffffff;
+            border-radius: 1.8rem;
+            padding: 1.3rem 1.6rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(200, 212, 220, 0.5);
+            transition: all 0.2s;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-3px);
+            border-color: #f9b43a60;
+            box-shadow: 0 18px 30px -12px rgba(0, 0, 0, 0.12);
+        }
+
+        .section-head {
+            font-size: 1.15rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #f0f2f5;
+            padding-bottom: 10px;
+            margin-bottom: 1.2rem;
+            color: #1a4c6e;
+        }
+
+        .section-head i {
+            font-size: 1.4rem;
+            color: #f9b43a;
+            width: 32px;
+        }
+
+        .info-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .info-label {
+            font-weight: 700;
+            background: #eff3f8;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            color: #1f6392;
+            min-width: 115px;
+        }
+
+        .info-value {
+            font-weight: 500;
+            color: #1f2f3a;
+        }
+
+        .alat-bahan-list {
+            list-style: none;
+            margin-top: 6px;
+        }
+
+        .alat-bahan-list li {
+            padding: 6px 0 6px 32px;
+            position: relative;
+            font-size: 0.92rem;
+            border-bottom: 1px dashed #edf2f7;
+        }
+
+        .alat-bahan-list li i {
+            position: absolute;
+            left: 6px;
+            top: 9px;
+            color: #f9b43a;
+            font-size: 1rem;
+            width: 20px;
+        }
+
+        .person-badge {
+            background: #fafcff;
+            border-radius: 1.2rem;
+            padding: 0.8rem 1rem;
+            margin-bottom: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+            border-left: 4px solid #f9b43a;
+        }
+
+        .person-name {
+            font-weight: 800;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hasil-quote {
+            background: #fef9ef;
+            border-radius: 1.5rem;
+            padding: 1.2rem 1.5rem;
+            border-left: 6px solid #f9b43a;
+            font-weight: 500;
+            color: #2e4e6c;
+            margin-top: 1rem;
+            line-height: 1.45;
+        }
+
+        .stats-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 12px;
+        }
+
+        .stats-pill {
+            background: #eef3fa;
+            border-radius: 50px;
+            padding: 5px 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .stats-pill i {
+            margin-right: 6px;
+            color: #f9b43a;
+        }
+
+        @media (max-width: 750px) {
+            .two-col {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            .dashboard-grid {
+                padding: 1.5rem;
+            }
+            .hero-header {
+                padding: 1.2rem 1.5rem;
+            }
+        }
+
+        /* Smooth hover effect */
+        .footer-note-custom {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #5b7f9b;
+            border-top: 1px solid #e2edf5;
+            padding-top: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        i, .fas, .far {
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+<div class="report-container">
+    <div class="magic-card">
+        <!-- Header dengan hari & tanggal -->
+        <div class="hero-header">
+            <div class="title-row">
+                <div class="title-icon">
+                    <i class="fas fa-syringe"></i>
+                    <span>Phlebotomy Report</span>
+                </div>
+                <div class="date-chip">
+                    <i class="far fa-calendar-alt"></i> Jum'at, 08 Mei 2026
+                </div>
+            </div>
+            <div style="margin-top: 12px; font-size: 0.85rem; opacity: 0.9;">
+                <i class="fas fa-tint"></i> Pengambilan Darah Vena (Venipuncture)
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Baris 1: informasi detail + alat bahan (2 kolom) -->
+            <div class="two-col">
+                <!-- Kolom kiri: Jenis, Tujuan, Metode, Prinsip -->
+                <div class="glass-card stagger-item item-1">
+                    <div class="section-head">
+                        <i class="fas fa-microscope"></i> 
+                        <span>Detail Pemeriksaan</span>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label"><i class="fas fa-stethoscope"></i> Jenis</div>
+                        <div class="info-value">Pengambilan Darah Vena (Phlebotomy)</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label"><i class="fas fa-bullseye"></i> Tujuan</div>
+                        <div class="info-value">untuk mendapatkan sampel darah vena</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label"><i class="fas fa-hand-holding-medical"></i> Metode</div>
+                        <div class="info-value">Venipuncture</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label"><i class="fas fa-book-open"></i> Prinsip</div>
+                        <div class="info-value">Menusukkan spuid ke Vena (Veni puncture) yang elastis & tidak mudah rapuh.</div>
+                    </div>
+                </div>
+
+                <!-- Kolom kanan: Alat & Bahan dengan icon apik -->
+                <div class="glass-card stagger-item item-2">
+                    <div class="section-head">
+                        <i class="fas fa-toolbox"></i>
+                        <span>Alat & Bahan</span>
+                    </div>
+                    <ul class="alat-bahan-list">
+                        <li><i class="fas fa-vial"></i> tabung vacutainer K³ EDTA</li>
+                        <li><i class="fas fa-hand-peace"></i> Tourniquet</li>
+                        <li><i class="fas fa-syringe"></i> spuid 3 ml</li>
+                        <li><i class="fas fa-thermometer-half"></i> kapas alkohol</li>
+                        <li><i class="fas fa-droplet"></i> kapas kering</li>
+                        <li><i class="fas fa-band-aid"></i> plester</li>
+                        <li><i class="fas fa-tint"></i> Darah vena (sampel)</li>
+                    </ul>
+                    <div class="stats-row" style="margin-top: 12px;">
+                        <span class="stats-pill"><i class="fas fa-check-circle"></i> Vacutainer system</span>
+                        <span class="stats-pill"><i class="fas fa-syringe"></i> Spuit 3ml</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Baris 2: pengamatan praktikan + pasien & jumlah tusukan + volume darah (2 kolom lagi) -->
+            <div class="two-col">
+                <!-- kolom praktikan & pasien -->
+                <div class="glass-card stagger-item item-3">
+                    <div class="section-head">
+                        <i class="fas fa-user-md"></i>
+                        <span>Pengamatan & Subjek</span>
+                    </div>
+                    <div class="person-badge">
+                        <div class="person-name"><i class="fas fa-user-graduate"></i> Praktikan : Novi Aulia Pangestu</div>
+                    </div>
+                    <div class="person-badge">
+                        <div class="person-name"><i class="fas fa-procedures"></i> Pasien : Arum Surya Ning Ratri</div>
+                        <div style="margin-top: 6px; display: flex; gap: 12px; flex-wrap: wrap;">
+                            <span><i class="far fa-question-circle"></i> Usia : —</span>
+                            <span><i class="fas fa-hand-holding-heart"></i> Jumlah tusukan : 1 kali</span>
+                        </div>
+                    </div>
+                    <div class="info-row" style="margin-top: 8px;">
+                        <div class="info-label"><i class="fas fa-tachometer-alt"></i> Volume Darah</div>
+                        <div class="info-value"><strong>3 ml</strong> (sesuai spuid)</div>
+                    </div>
+                </div>
+
+                <!-- kolom hasil praktikum + deskripsi -->
+                <div class="glass-card stagger-item item-4">
+                    <div class="section-head">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>Hasil & Kesimpulan</span>
+                    </div>
+                    <div class="hasil-quote">
+                        <i class="fas fa-quote-left" style="margin-right: 8px; color:#f9b43a;"></i> 
+                        Berdasarkan hasil praktikum atas nama <strong>Novi Aulia Pangestu</strong> telah melakukan praktikum pengambilan sampel darah vena (phlebotomy), alatnya menggunakan <strong>spuid dengan volume 3 ml</strong>.
+                        <div style="margin-top: 10px;"><i class="fas fa-check-circle" style="color:#2b8c5e;"></i> Satu kali tusukan, sampel darah vena 3 ml berhasil diambil menggunakan tabung vacutainer K³ EDTA.</div>
+                    </div>
+                    <div class="stats-row" style="justify-content: flex-start; margin-top: 12px;">
+                        <span class="stats-pill"><i class="fas fa-chart-line"></i> Sukses venipuncture</span>
+                        <span class="stats-pill"><i class="fas fa-database"></i> Volume 3 ml</span>
+                        <span class="stats-pill"><i class="fas fa-thumbs-up"></i> Teknik aseptik</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Baris terakhir: penjelasan metode + prinsip lebih dalam / tambahan -->
+            <div class="glass-card stagger-item item-5" style="margin-top: 0.2rem;">
+                <div class="section-head">
+                    <i class="fas fa-flask"></i>
+                    <span>Metode & Prinsip Lengkap Venipuncture</span>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; align-items: start;">
+                    <div style="flex: 1; min-width: 180px;">
+                        <i class="fas fa-dot-circle" style="color: #f9b43a; margin-right: 8px;"></i> <strong>Prinsip:</strong> Menusukkan spuid ke Vena yang elastis & tidak mudah rapuh. Pengambilan darah vena dilakukan melalui vena superfisial (lengan).
+                    </div>
+                    <div style="flex: 1;">
+                        <i class="fas fa-list-ul" style="color: #f9b43a; margin-right: 8px;"></i> <strong>Tahapan:</strong> Pasang tourniquet → desinfeksi dengan kapas alkohol → lakukan venipuncture spuit 3ml → aspirasi darah → masukkan ke tabung vacutainer K³ EDTA → plester.
+                    </div>
+                </div>
+                <div style="margin-top: 12px; background:#f7f4ea; padding: 8px 15px; border-radius: 60px; display: inline-block; font-size: 0.75rem;">
+                    <i class="fas fa-hand-holding-heart"></i> Praktikan Novi Aulia Pangestu berhasil dengan kepatuhan prosedur
+                </div>
+            </div>
+
+            <!-- footer ikon animasi sederhana -->
+            <div class="footer-note-custom stagger-item item-6">
+                <span><i class="fas fa-syringe"></i> Laporan Praktikum Phlebotomy</span>
+                <span><i class="far fa-calendar-check"></i> Jum'at, 08 Mei 2026</span>
+                <span><i class="fas fa-user-nurse"></i> Novi Aulia Pangestu (Praktikan)</span>
+                <span><i class="fas fa-hand-holding-medical"></i> Akreditasi Laboratorium</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Penjelasan: SEMUA SECTION memiliki ikon (font awesome) dan animasi geser (slide dari kiri ke tengah)
+        - Animasi utama .magic-card: slide from left dengan blur hilang smooth
+        - Setiap bagian .stagger-item memiliki animasi independen dengan delay berbeda sehingga efek cascade / menggeser satu per satu dari kiri ke posisi sempurna.
+        - Saat di-scroll / halaman dimuat, semua elemen muncul secara bergantian dengan geser smooth.
+        - Tidak ada elemen yang ilang saat di geser (karena hanya entrance animation), user experience sangat halus.
+-->
+</body>
+</html>
